@@ -1,0 +1,1050 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Celebrating Menstrual Hygiene Day Quiz Suite</title>
+    <style>
+        :root {
+            --bg-color: #0f0a0d;
+            --card-bg: rgba(28, 18, 22, 0.9);
+            --accent-color: #ff4a75;
+            --accent-glow: rgba(255, 74, 117, 0.3);
+            --text-color: #f5ebf0;
+            --red-house: #ff4444;
+            --blue-house: #33b5e5;
+            --green-house: #00c851;
+            --yellow-house: #ffbb33;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            color: var(--text-color);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            height: 95vh;
+            justify-content: space-between;
+            overflow: hidden;
+            position: relative;
+            transition: background 0.3s ease;
+        }
+
+        #bg-overlay {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-color: rgba(15, 10, 13, 0.6);
+            z-index: 1;
+            pointer-events: none;
+            transition: background-color 0.1s ease;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: var(--card-bg);
+            padding: 12px 25px;
+            border-radius: 12px;
+            border-bottom: 3px solid var(--accent-color);
+            box-shadow: 0 4px 20px var(--accent-glow);
+            z-index: 10;
+            backdrop-filter: blur(10px);
+        }
+
+        .main-nav-buttons, .round-nav-buttons {
+            display: flex;
+            gap: 10px;
+        }
+
+        .nav-btn {
+            background: #2b1820;
+            color: white;
+            border: 1px solid #422430;
+            padding: 10px 18px;
+            font-size: 0.95rem;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: 0.2s;
+        }
+
+        .nav-btn.active {
+            background: var(--accent-color);
+            border-color: var(--accent-color);
+            box-shadow: 0 0 15px var(--accent-color);
+        }
+
+        .view-pane {
+            display: none;
+            flex-grow: 1;
+            flex-direction: column;
+            margin: 20px 0;
+            z-index: 5;
+        }
+
+        .view-pane.active-pane {
+            display: flex;
+        }
+
+        .slide-layout {
+            background: var(--card-bg);
+            backdrop-filter: blur(12px);
+            border: 1px solid #422430;
+            border-radius: 16px;
+            padding: 50px;
+            text-align: center;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .slide-title {
+            font-size: 3rem;
+            color: var(--accent-color);
+            margin-bottom: 20px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .slide-rules-box {
+            max-width: 750px;
+            text-align: left;
+            font-size: 1.35rem;
+            line-height: 1.7;
+            background: rgba(0,0,0,0.3);
+            padding: 25px 40px;
+            border-radius: 10px;
+            border-left: 5px solid var(--accent-color);
+            margin-bottom: 35px;
+            color: #e3d5dc;
+        }
+
+        .arena {
+            background: var(--card-bg);
+            backdrop-filter: blur(12px);
+            border-radius: 16px;
+            border: 1px solid #422430;
+            position: relative;
+            padding: 40px;
+            text-align: center;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .meta-info {
+            font-size: 1.1rem;
+            color: #bfa3b0;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+        }
+
+        .display-container {
+            min-height: 200px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            max-width: 900px;
+        }
+
+        .question-display {
+            font-size: 2.3rem;
+            font-weight: 600;
+            line-height: 1.4;
+            color: #ffffff;
+            transition: all 0.3s ease;
+        }
+
+        .answer-display {
+            margin-top: 20px;
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #ffb3c6;
+            background: rgba(255, 74, 117, 0.15);
+            padding: 10px 25px;
+            border-radius: 8px;
+            border: 1px dashed var(--accent-color);
+            display: none;
+        }
+
+        .blur {
+            filter: blur(14px);
+            opacity: 0.15;
+            user-select: none;
+        }
+
+        .controls {
+            margin-top: 30px;
+            display: flex;
+            gap: 12px;
+            background: #2b1820;
+            padding: 12px;
+            border-radius: 10px;
+            border: 1px solid #422430;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .control-btn {
+            padding: 10px 18px;
+            border: none;
+            border-radius: 5px;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 0.95rem;
+            transition: transform 0.1s, opacity 0.2s;
+        }
+        .control-btn:active { transform: scale(0.96); }
+
+        .btn-reveal { background: #58a6ff; color: white; }
+        .btn-freeze { background: #ff7b72; color: #0d1117; }
+        .btn-reset-time { background: #ffbb33; color: #0d1117; }
+        .btn-answer { background: #af52de; color: white; }
+        .btn-success { background: var(--green-house); color: white; }
+        .btn-partial { background: var(--yellow-house); color: #0d1117; }
+        .btn-danger { background: var(--red-house); color: white; }
+
+        /* SCORING MODAL DROPDOWN OVERLAY SYSTEM */
+        .modal-overlay {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(15, 10, 13, 0.85);
+            backdrop-filter: blur(10px);
+            z-index: 150;
+            display: none;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .modal-card {
+            background: #1c1216;
+            border: 2px solid var(--accent-color);
+            border-radius: 14px;
+            padding: 30px;
+            width: 400px;
+            box-shadow: 0 0 30px var(--accent-glow);
+            text-align: center;
+        }
+
+        .modal-select {
+            margin: 20px 0;
+            font-size: 1.1rem;
+        }
+
+        .modal-actions {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .admin-box {
+            background: var(--card-bg);
+            backdrop-filter: blur(12px);
+            border-radius: 16px;
+            border: 1px solid #422430;
+            padding: 30px;
+            flex-grow: 1;
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            gap: 25px;
+            overflow-y: auto;
+        }
+
+        .admin-sidebar {
+            border-right: 1px solid #422430;
+            padding-right: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .admin-sub-btn {
+            background: #23141a;
+            color: #bfa3b0;
+            border: 1px solid #3d212c;
+            padding: 12px;
+            text-align: left;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .admin-sub-btn.active-sub {
+            background: rgba(255, 74, 117, 0.15);
+            color: var(--accent-color);
+            border-color: var(--accent-color);
+        }
+
+        .admin-content-pane {
+            display: none;
+            flex-direction: column;
+            gap: 15px;
+            overflow-y: auto;
+            padding-right: 10px;
+        }
+
+        .admin-content-pane.active-content { display: flex; }
+
+        textarea, input[type="text"], input[type="number"], select {
+            width: 100%;
+            background: #170d11;
+            border: 1px solid #422430;
+            color: white;
+            padding: 12px;
+            border-radius: 6px;
+            box-sizing: border-box;
+            font-family: inherit;
+            font-size: 1rem;
+        }
+
+        .color-picker-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: #170d11;
+            border: 1px solid #422430;
+            padding: 8px 12px;
+            border-radius: 6px;
+            box-sizing: border-box;
+        }
+
+        input[type="color"] {
+            -webkit-appearance: none;
+            border: none;
+            width: 45px;
+            height: 35px;
+            border-radius: 4px;
+            cursor: pointer;
+            background: none;
+            padding: 0;
+        }
+
+        input[type="color"]::-webkit-color-swatch-wrapper { padding: 0; }
+        input[type="color"]::-webkit-color-swatch { border: 1px solid #422430; border-radius: 4px; }
+
+        .q-row-item {
+            background: rgba(0, 0, 0, 0.2);
+            padding: 15px;
+            border-radius: 8px;
+            border: 1px solid #381f29;
+            margin-bottom: 10px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .timer-box {
+            position: absolute;
+            top: 20px;
+            right: 40px;
+            font-size: 3rem;
+            font-weight: bold;
+            color: var(--accent-color);
+            font-family: monospace;
+            background: #2b1820;
+            width: 90px;
+            height: 90px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 50%;
+            border: 4px solid var(--accent-color);
+            box-shadow: 0 0 15px var(--accent-glow);
+        }
+        .timer-box.warning { color: var(--red-house); border-color: var(--red-house); animation: pulse 0.5s infinite alternate; }
+        .timer-box.frozen { color: #58a6ff; border-color: #58a6ff; animation: none; }
+
+        @keyframes pulse { from { transform: scale(1); } to { transform: scale(1.08); } }
+
+        .leaderboard {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            z-index: 10;
+        }
+
+        .house-card {
+            background: var(--card-bg);
+            padding: 15px;
+            border-radius: 12px;
+            border: 2px solid #38222a;
+            text-align: center;
+            cursor: pointer;
+            transition: 0.3s;
+            backdrop-filter: blur(10px);
+        }
+
+        .house-card.active-turn { border: 2px solid white; box-shadow: 0 0 20px rgba(255, 255, 255, 0.3); transform: translateY(-4px); }
+        .house-name { font-size: 1.1rem; font-weight: bold; margin-bottom: 8px; text-transform: uppercase; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .house-card.red .house-name { color: var(--red-house); }
+        .house-card.blue .house-name { color: var(--blue-house); }
+        .house-card.green .house-name { color: var(--green-house); }
+        .house-card.yellow .house-name { color: var(--yellow-house); }
+
+        .score-bar { background: #2b1820; height: 10px; border-radius: 6px; overflow: hidden; margin-bottom: 8px; }
+        .score-fill { height: 100%; width: 0%; transition: width 0.5s ease-out; }
+        .red .score-fill { background: var(--red-house); }
+        .blue .score-fill { background: var(--blue-house); }
+        .green .score-fill { background: var(--green-house); }
+        .yellow .score-fill { background: var(--yellow-house); }
+        .score-text { font-size: 1.6rem; font-weight: bold; font-family: monospace; }
+
+        .confetti { position: absolute; width: 10px; height: 10px; top: -10px; z-index: 100; border-radius: 50%; animation: fall linear forwards; }
+        @keyframes fall { to { transform: translateY(105vh) rotate(360deg); } }
+    </style>
+</head>
+<body>
+
+    <div id="bg-overlay"></div>
+
+    <div id="score-modal" class="modal-overlay">
+        <div class="modal-card">
+            <h3 id="modal-title" style="margin: 0; color: var(--accent-color);">Select Buzzing Team</h3>
+            <p id="modal-desc" style="color: #bfa3b0; font-size: 0.95rem; margin: 8px 0 0 0;">Which house should receive this mark override?</p>
+            
+            <select id="modal-house-dropdown" class="modal-select"></select>
+            
+            <div class="modal-actions">
+                <button class="control-btn btn-success" onclick="confirmModalScore()">Submit Grade</button>
+                <button class="control-btn btn-freeze" onclick="closeScoreModal()">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <header>
+        <h2 style="margin:0; color: var(--accent-color); display: flex; align-items: center; gap: 10px;">
+            <span>🩸</span> Celebrating Menstrual Hygiene Day
+        </h2>
+        
+        <div class="main-nav-buttons">
+            <button class="nav-btn active" id="nav-btn-game" onclick="showPane('game')">🎮 Show Presentation</button>
+            <button class="nav-btn" id="nav-btn-admin" onclick="showPane('admin')">⚙️ Admin Dashboard</button>
+        </div>
+    </header>
+
+    <div id="pane-game" class="view-pane active-pane">
+        <div class="round-nav-buttons" style="margin-bottom:15px;">
+            <button class="nav-btn active" id="rb-1" onclick="selectRoundConfig(1)">Round 1: 15-Q Streak</button>
+            <button class="nav-btn" id="rb-2" onclick="selectRoundConfig(2)">Round 2: Rapid Buzzer</button>
+            <button class="nav-btn" id="rb-3" onclick="selectRoundConfig(3)">Round 3: Speak Up</button>
+        </div>
+
+        <div id="stage-container" style="flex-grow:1; display:flex; flex-direction:column;">
+            <div id="view-rules" class="slide-layout">
+                <div class="slide-title" id="rule-slide-title">Round 1: 15-Question House Run</div>
+                <div class="slide-rules-box" id="rule-slide-content">
+                    1. One designated house takes the stage and answers all 15 questions sequentially.<br>
+                    2. 30 seconds timer provided per question card.<br>
+                    3. Correct answers reward 10 points. No negative marks apply.
+                </div>
+                <button class="control-btn btn-reveal" style="font-size:1.3rem; padding:15px 40px;" onclick="enterArena()">⚔️ Start Quiz</button>
+            </div>
+
+            <div id="view-arena" class="arena" style="display:none;">
+                <div class="timer-box" id="timer">--</div>
+                <div class="meta-info" id="meta-info">Round Phase Engine</div>
+                
+                <div class="display-container">
+                    <div class="question-display blur" id="question-text">Click "Reveal Question" to unfold.</div>
+                    <div class="answer-display" id="answer-text">TARGET</div>
+                </div>
+
+                <div class="controls">
+                    <button class="control-btn btn-reveal" onclick="revealQuestion()">👁️ Reveal Question</button>
+                    <button class="control-btn btn-freeze" id="btn-freeze" onclick="freezeTimer()" style="display:none;">🛑 Freeze Timer</button>
+                    <button class="control-btn btn-reset-time" id="btn-reset-time" onclick="resetRoundTwoTimer()" style="display:none;">⚡ Reset Time</button>
+                    <button class="control-btn btn-answer" onclick="revealAnswer()">🔑 Reveal Answer</button>
+                    <button class="control-btn btn-reveal" onclick="nextQuestion()">➡️ Next Question</button>
+                    <div id="scoring-separator" style="border-left: 2px solid #422430; margin: 0 10px;"></div>
+                    <button class="control-btn btn-success" id="btn-correct" onclick="handleScore('correct')">Correct</button>
+                    <button class="control-btn btn-partial" id="btn-audience" onclick="handleScore('audience')">Audience Correct</button>
+                    <button class="control-btn btn-danger" id="btn-wrong" onclick="handleScore('wrong')">Incorrect / Pass</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="pane-admin" class="view-pane">
+        <div class="admin-box">
+            <div class="admin-sidebar">
+                <button class="admin-sub-btn active-sub" id="asb-q" onclick="showAdminTab('q')">📝 Manage Questions</button>
+                <button class="admin-sub-btn" id="asb-r" onclick="showAdminTab('r')">📜 Edit Round Rules</button>
+                <button class="admin-sub-btn" id="asb-d" onclick="showAdminTab('d')">🎨 Theme & Background Customizer</button>
+                <button class="admin-sub-btn" id="asb-s" onclick="showAdminTab('s')">📊 Team Names & Scores</button>
+            </div>
+
+            <div class="admin-main-stage">
+                <div id="admin-tab-q" class="admin-content-pane active-content">
+                    <h3 style="margin-top:0; color:var(--accent-color);">Question Bank Repository</h3>
+                    <div style="display:flex; gap:10px; margin-bottom:15px;">
+                        <select id="editor-round-select" onchange="renderEditorQuestions()" style="width:200px;"></select>
+                        <button class="control-btn btn-reveal" onclick="addNewQuestionEmpty()">➕ Add New Card</button>
+                    </div>
+                    <div id="editor-questions-list" style="max-height:400px; overflow-y:auto;"></div>
+                </div>
+
+                <div id="admin-tab-r" class="admin-content-pane">
+                    <h3 style="margin-top:0; color:var(--accent-color);">Rule Presentation Editor</h3>
+                    <div style="display:flex; flex-direction:column; gap:15px;">
+                        <div>
+                            <label style="font-weight:bold; display:block; margin-bottom:5px;">Select Round Target:</label>
+                            <select id="rule-editor-select" onchange="loadRuleEditorText()" style="width:200px;"></select>
+                        </div>
+                        <div>
+                            <label style="font-weight:bold; display:block; margin-bottom:5px;">Slide Heading Title Text:</label>
+                            <input type="text" id="rule-edit-title">
+                        </div>
+                        <div>
+                            <label style="font-weight:bold; display:block; margin-bottom:5px;">Rules List (HTML or Plain Lines allowed):</label>
+                            <textarea id="rule-edit-body" rows="6"></textarea>
+                        </div>
+                        <button class="control-btn btn-success" onclick="saveRulesFromEditor()" style="width:150px;">Save Rules</button>
+                    </div>
+                </div>
+
+                <div id="admin-tab-d" class="admin-content-pane">
+                    <h3 style="margin-top:0; color:var(--accent-color);">Auditorium Visual Theme Customizer</h3>
+                    <div style="display:flex; flex-direction:column; gap:20px;">
+                        <div style="background: rgba(0,0,0,0.2); padding: 15px; border-radius: 8px; border: 1px solid #422430;">
+                            <h4 style="margin: 0 0 10px 0; color: #ffb3c6;">🖼️ Background Image Configuration</h4>
+                            <div style="margin-bottom: 12px;">
+                                <label style="font-weight:bold; display:block; margin-bottom:5px;">Option A: Paste Background Image Web URL:</label>
+                                <input type="text" id="theme-bg-url" placeholder="https://images.unsplash.com/... or similar pattern" oninput="applyCustomDesign()">
+                            </div>
+                            <div>
+                                <label style="font-weight:bold; display:block; margin-bottom:5px;">Option B: Upload Local Background Image File:</label>
+                                <input type="file" id="theme-bg-file" accept="image/*" onchange="handleFileBackground(this)">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label id="lbl-opacity" style="font-weight:bold; display:block; margin-bottom:5px;">Background Dimmer Intensity / Darkness Overlay: 60%</label>
+                            <input type="range" id="theme-overlay-opacity" min="0" max="100" value="60" oninput="applyCustomDesign()" style="width:100%;">
+                        </div>
+
+                        <div style="display:grid; grid-template-columns:1fr 1fr; gap:15px;">
+                            <div>
+                                <label style="font-weight:bold; display:block; margin-bottom:5px;">Solid Canvas Base Color:</label>
+                                <div class="color-picker-wrapper">
+                                    <input type="color" id="theme-bg-color" value="#0f0a0d" oninput="applyCustomDesign()">
+                                    <span id="bg-color-text" style="font-family:monospace; color:#aaa;">#0f0a0d</span>
+                                </div>
+                            </div>
+                            <div>
+                                <label style="font-weight:bold; display:block; margin-bottom:5px;">Primary Branding Accent Color:</label>
+                                <div class="color-picker-wrapper">
+                                    <input type="color" id="theme-accent-color" value="#ff4a75" oninput="applyCustomDesign()">
+                                    <span id="accent-color-text" style="font-family:monospace; color:#aaa;">#ff4a75</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="admin-tab-s" class="admin-content-pane">
+                    <h3 style="margin-top:0; color:var(--accent-color);">Direct Team Profiles & Scoreboard Overrides</h3>
+                    
+                    <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                        <div style="background: rgba(0,0,0,0.15); padding: 15px; border-radius: 8px; border: 1px solid #422430;">
+                            <h4 style="margin: 0 0 12px 0; color: #ffb3c6;">✏️ Change Team Names</h4>
+                            <div style="display:flex; flex-direction:column; gap:10px;">
+                                <div><label style="font-size:0.85rem; color:var(--red-house);">🔴 Red Slot Name:</label><input type="text" id="name-edit-red" value="Red House" oninput="saveManualScores()"></div>
+                                <div><label style="font-size:0.85rem; color:var(--blue-house);">🔵 Blue Slot Name:</label><input type="text" id="name-edit-blue" value="Blue House" oninput="saveManualScores()"></div>
+                                <div><label style="font-size:0.85rem; color:var(--green-house);">🟢 Green Slot Name:</label><input type="text" id="name-edit-green" value="Green House" oninput="saveManualScores()"></div>
+                                <div><label style="font-size:0.85rem; color:var(--yellow-house);">🟡 Yellow Slot Name:</label><input type="text" id="name-edit-yellow" value="Yellow House" oninput="saveManualScores()"></div>
+                            </div>
+                        </div>
+
+                        <div style="background: rgba(0,0,0,0.15); padding: 15px; border-radius: 8px; border: 1px solid #422430;">
+                            <h4 style="margin: 0 0 12px 0; color: #ffb3c6;">📊 Edit Point Scores</h4>
+                            <div style="display:flex; flex-direction:column; gap:10px;">
+                                <div><label style="font-size:0.85rem;">🔴 Red Score Counter:</label><input type="number" id="override-red" onchange="saveManualScores()"></div>
+                                <div><label style="font-size:0.85rem;">🔵 Blue Score Counter:</label><input type="number" id="override-blue" onchange="saveManualScores()"></div>
+                                <div><label style="font-size:0.85rem;">🟢 Green Score Counter:</label><input type="number" id="override-green" onchange="saveManualScores()"></div>
+                                <div><label style="font-size:0.85rem;">🟡 Yellow Score Counter:</label><input type="number" id="override-yellow" onchange="saveManualScores()"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="leaderboard">
+        <div class="house-card red active-turn" id="card-red" onclick="selectHouse('red')">
+            <div class="house-name" id="display-name-red">🔴 RED HOUSE</div>
+            <div class="score-bar"><div class="score-fill" id="bar-red"></div></div>
+            <div class="score-text" id="score-red">00</div>
+        </div>
+        <div class="house-card blue" id="card-blue" onclick="selectHouse('blue')">
+            <div class="house-name" id="display-name-blue">🔵 BLUE HOUSE</div>
+            <div class="score-bar"><div class="score-fill" id="bar-blue"></div></div>
+            <div class="score-text" id="score-blue">00</div>
+        </div>
+        <div class="house-card green" id="card-green" onclick="selectHouse('green')">
+            <div class="house-name" id="display-name-green">🟢 GREEN HOUSE</div>
+            <div class="score-bar"><div class="score-fill" id="bar-green"></div></div>
+            <div class="score-text" id="score-green">00</div>
+        </div>
+        <div class="house-card yellow" id="card-yellow" onclick="selectHouse('yellow')">
+            <div class="house-name" id="display-name-yellow">🟡 YELLOW HOUSE</div>
+            <div class="score-bar"><div class="score-fill" id="bar-yellow"></div></div>
+            <div class="score-text" id="score-yellow">00</div>
+        </div>
+    </div>
+
+    <script>
+        const AudioEngine = {
+            ctx: null,
+            init() { if (!this.ctx) this.ctx = new (window.AudioContext || window.webkitAudioContext)(); },
+            playCorrect() {
+                this.init(); let now = this.ctx.currentTime;
+                let osc1 = this.ctx.createOscillator(), osc2 = this.ctx.createOscillator(), gain = this.ctx.createGain();
+                osc1.type = 'triangle'; osc2.type = 'sine';
+                osc1.frequency.setValueAtTime(523.25, now); osc1.frequency.setValueAtTime(659.25, now + 0.1); osc1.frequency.setValueAtTime(783.99, now + 0.2); osc1.frequency.setValueAtTime(1046.50, now + 0.3);
+                osc2.frequency.setValueAtTime(261.63, now); osc2.frequency.setValueAtTime(523.25, now + 0.2);
+                gain.gain.setValueAtTime(0.3, now); gain.gain.exponentialRampToValueAtTime(0.01, now + 0.6);
+                osc1.connect(gain); osc2.connect(gain); gain.connect(this.ctx.destination);
+                osc1.start(now); osc2.start(now); osc1.stop(now + 0.6); osc2.stop(now + 0.6);
+            },
+            playWrong() {
+                this.init(); let now = this.ctx.currentTime;
+                let osc = this.ctx.createOscillator(), gain = this.ctx.createGain();
+                osc.type = 'sawtooth'; osc.frequency.setValueAtTime(180, now); osc.frequency.linearRampToValueAtTime(110, now + 0.4);
+                gain.gain.setValueAtTime(0.3, now); gain.gain.linearRampToValueAtTime(0.01, now + 0.4);
+                osc.connect(gain); gain.connect(this.ctx.destination);
+                osc.start(now); osc.stop(now + 0.4);
+            },
+            playBuzzer() {
+                this.init(); let now = this.ctx.currentTime;
+                let osc1 = this.ctx.createOscillator(), osc2 = this.ctx.createOscillator(), gain = this.ctx.createGain();
+                osc1.type = 'square'; osc2.type = 'sawtooth'; osc1.frequency.setValueAtTime(220, now); osc2.frequency.setValueAtTime(223, now);
+                gain.gain.setValueAtTime(0.3, now); gain.gain.linearRampToValueAtTime(0.01, now + 0.8);
+                osc1.connect(gain); osc2.connect(gain); gain.connect(this.ctx.destination);
+                osc1.start(now); osc2.start(now); osc1.stop(now + 0.8); osc2.stop(now + 0.8);
+            }
+        };
+
+        let teamNames = { red: "RED HOUSE", blue: "BLUE HOUSE", green: "GREEN HOUSE", yellow: "YELLOW HOUSE" };
+
+        let dataset = {
+            round1: [
+                { category: "BIOLOGY", q: "True or False: Menstruation is the shedding of the uterine lining (endometrium).", a: "True" },
+                { category: "MYTHS VS FACTS", q: "Myth or Fact: Exercising or stretching during a period causes internal damage.", a: "Myth (Gentle exercise actually relieves cramps)" },
+                { category: "NUTRITION", q: "Which core mineral is lost during menstrual bleeding and should be replenished with spinach or lentils?", a: "Iron" },
+                { category: "HYGIENE", q: "What is the maximum safe threshold time recommended to wear a single single-use sanitary pad?", a: "4 to 6 hours" },
+                { category: "BIOLOGY", q: "What is the average duration count of a standard, healthy menstrual cycle window?", a: "28 days (21-35 days is normal)" },
+                { category: "HYGIENE", q: "True or False: Washing reusable cloth pads with plain cold water without soap kills bacteria completely.", a: "False (Soap and sunlight drying are mandatory)" },
+                { category: "MYTHS VS FACTS", q: "Myth or Fact: Sour foods like lemons or pickles can stop or freeze your period flow instantly.", a: "Myth" },
+                { category: "BIOLOGY", q: "Which chemical group or 'messengers' inside the body control the timeline of the cycle?", a: "Hormones (Estrogen and Progesterone)" },
+                { category: "SITUATIONAL", q: "What eco-friendly, bell-shaped reusable device collects fluid instead of absorbing it?", a: "Menstrual Cup" },
+                { category: "NUTRITION", q: "Which vitamin helps your body absorb iron efficiently from your meals?", a: "Vitamin C" },
+                { category: "BIOLOGY", q: "What is the medical name for the temporary physical and emotional symptoms felt right before a period starts?", a: "PMS (Premenstrual Syndrome)" },
+                { category: "HYGIENE", q: "True or False: It is unhealthy and dangerous to take a full warm bath during your period.", a: "False (It helps relax muscles and maintains hygiene)" },
+                { category: "SOCIAL AWARENESS", q: "What global annual calendar date is celebrated worldwide as Menstrual Hygiene Day?", a: "May 28th" },
+                { category: "BIOLOGY", q: "What is the official medical term for the very first period a young person experiences?", a: "Menarche" },
+                { category: "SOCIAL AWARENESS", q: "What term describes the system issue where students miss school because they cannot afford sanitary products?", a: "Period Poverty" }
+            ],
+            round2: [
+                { category: "BUZZER SPEED", q: "What clean, flexible medical material is a standard menstrual cup crafted from?", a: "Medical-grade Silicone" },
+                { category: "TRUE OR FALSE", q: "True or False: Menstruation happens in all mammalian species without exception.", a: "False (Only humans and a few primates/mammals do)" },
+                { category: "ANATOMY", q: "Which pear-shaped muscular organ inside the pelvic region hosts the cycle process?", a: "Uterus (Womb)" }
+            ],
+            round3: [
+                { category: "SPEAK UP PROMPT", q: "Present a 2-minute actionable plan on how your school can support students by eliminating shame and providing resources.", a: "Evaluation based on Confidence, Clarity, and Empathy" },
+                { category: "SPEAK UP PROMPT", q: "How can community leaders effectively break long-standing traditional myths surrounding menstruation?", a: "Evaluation based on Innovation, Focus, and Delivery" }
+            ]
+        };
+
+        let roundRules = {
+            1: { title: "Round 1: 15-Question House Run", body: "1. One designated house takes the stage and answers all 15 questions sequentially.<br>2. 30 seconds timer provided per question card.<br>3. Correct answers reward 10 points. No negative marks apply." },
+            2: { title: "Round 2: Rapid Buzzer Phase", body: "1. Open question bank pool. Any house can hit their stage buzzer.<br>2. Timer limits countdown timeline window strictly to 10 seconds.<br>3. Quiz master will freeze time when buzz tone sounds.<br>4. Correct answers secure +5 marks; incorrect responses draw -5 penalty marks." },
+            3: { title: "Round 3: Speak Up Presentation", body: "1. Long-form commentary presentation stage phase.<br>2. Teams select an awareness topic or draw a prompt card card.<br>3. Timer tracks presentation time limits. No automatic points grading engine is active." }
+        };
+
+        let currentRound = 1;
+        let questionIndex = 0;
+        let activeHouse = 'red';
+        let scores = { red: 0, blue: 0, green: 0, yellow: 0 };
+        let timerInterval;
+        let isTimerRunning = false;
+        let pendingOutcome = null; // Tracks outcome state during modal dropdown action
+
+        function showPane(paneName) {
+            document.querySelectorAll('.view-pane').forEach(p => p.classList.remove('active-pane'));
+            document.querySelectorAll('.nav-btn').forEach(b => { if(b.id.startsWith('nav-btn-')) b.classList.remove('active'); });
+            
+            document.getElementById(`pane-${paneName}`).classList.add('active-pane');
+            document.getElementById(`nav-btn-${paneName}`).classList.add('active');
+            
+            if(paneName === 'admin') initAdminFields();
+        }
+
+        function showAdminTab(tabName) {
+            document.querySelectorAll('.admin-content-pane').forEach(p => p.classList.remove('active-content'));
+            document.querySelectorAll('.admin-sub-btn').forEach(b => b.classList.remove('active-sub'));
+            document.getElementById(`admin-tab-${tabName}`).classList.add('active-content');
+            document.getElementById(`asb-${tabName}`).classList.add('active-sub');
+        }
+
+        function selectRoundConfig(roundNum) {
+            currentRound = roundNum;
+            questionIndex = 0;
+            clearInterval(timerInterval);
+            isTimerRunning = false;
+            document.getElementById('timer').innerText = '--';
+            document.getElementById('timer').className = 'timer-box';
+
+            document.querySelectorAll('.round-nav-buttons .nav-btn').forEach((b, idx) => {
+                b.classList.toggle('active', idx === (roundNum - 1));
+            });
+
+            if(roundNum === 1) {
+                document.getElementById('btn-freeze').style.display = 'none';
+                document.getElementById('btn-reset-time').style.display = 'none';
+                document.getElementById('scoring-separator').style.display = 'block';
+                document.getElementById('btn-correct').style.display = 'block';
+                document.getElementById('btn-audience').style.display = 'block';
+                document.getElementById('btn-wrong').style.display = 'block';
+                
+                document.getElementById('btn-audience').innerText = "Audience Correct (+5)";
+                document.getElementById('btn-wrong').innerText = "Incorrect (0)";
+                document.getElementById('btn-correct').innerText = "Correct (+10)";
+                selectHouse('red');
+            } else if(roundNum === 2) {
+                document.getElementById('btn-freeze').style.display = 'block';
+                document.getElementById('btn-reset-time').style.display = 'block';
+                document.getElementById('scoring-separator').style.display = 'block';
+                document.getElementById('btn-correct').style.display = 'block';
+                document.getElementById('btn-audience').style.display = 'block';
+                document.getElementById('btn-wrong').style.display = 'block';
+                
+                document.getElementById('btn-audience').innerText = "Audience Rebound (+5)";
+                document.getElementById('btn-wrong').innerText = "Wrong Answer (-5)";
+                document.getElementById('btn-correct').innerText = "Correct (+5)";
+                clearHouseSelection();
+            } else if(roundNum === 3) {
+                document.getElementById('btn-freeze').style.display = 'none';
+                document.getElementById('btn-reset-time').style.display = 'none';
+                document.getElementById('scoring-separator').style.display = 'none';
+                document.getElementById('btn-correct').style.display = 'none';
+                document.getElementById('btn-audience').style.display = 'none';
+                document.getElementById('btn-wrong').style.display = 'none';
+                clearHouseSelection();
+            }
+
+            document.getElementById('view-arena').style.display = 'none';
+            document.getElementById('view-rules').style.display = 'flex';
+            
+            document.getElementById('rule-slide-title').innerText = roundRules[roundNum].title;
+            document.getElementById('rule-slide-content').innerHTML = roundRules[roundNum].body;
+        }
+
+        function enterArena() {
+            document.getElementById('view-rules').style.display = 'none';
+            document.getElementById('view-arena').style.display = 'flex';
+            loadQuestion();
+        }
+
+        function loadQuestion() {
+            let roundKey = 'round' + currentRound;
+            let currentPool = dataset[roundKey];
+            document.getElementById('answer-text').style.display = 'none';
+            document.getElementById('timer').className = 'timer-box';
+
+            if(questionIndex >= currentPool.length) {
+                document.getElementById('question-text').innerText = "🏁 Pool depleted. Add cards via Admin Panel or proceed to next Round!";
+                document.getElementById('question-text').classList.remove('blur');
+                return;
+            }
+
+            let qData = currentPool[questionIndex];
+            if(currentRound === 1) {
+                let houseLabel = teamNames[activeHouse].toUpperCase();
+                document.getElementById('meta-info').innerText = `Round 1 [${qData.category}] • ${houseLabel} RUN (Q ${questionIndex + 1}/${currentPool.length})`;
+            } else if(currentRound === 2) {
+                document.getElementById('meta-info').innerText = `Round 2 [${qData.category}] • Question Arena Card ${questionIndex + 1}`;
+            } else {
+                document.getElementById('meta-info').innerText = `Round 3 [${qData.category}] • Prompt Card ${questionIndex + 1}/${currentPool.length}`;
+            }
+
+            document.getElementById('question-text').innerText = qData.q;
+            document.getElementById('answer-text').innerText = "Guidelines/Answer: " + qData.a;
+            document.getElementById('question-text').classList.add('blur');
+        }
+
+        function revealQuestion() {
+            document.getElementById('question-text').classList.remove('blur');
+            if(currentRound === 1) startTimer(30, () => AudioEngine.playBuzzer());
+            else if(currentRound === 2) startTimer(10, () => AudioEngine.playBuzzer());
+            else if(currentRound === 3) startTimer(120, () => AudioEngine.playBuzzer());
+        }
+
+        function freezeTimer() {
+            if (currentRound === 2 && isTimerRunning) {
+                clearInterval(timerInterval);
+                isTimerRunning = false;
+                document.getElementById('timer').className = 'timer-box frozen';
+            }
+        }
+
+        function resetRoundTwoTimer() {
+            if (currentRound === 2) {
+                clearInterval(timerInterval);
+                startTimer(10, () => AudioEngine.playBuzzer());
+            }
+        }
+
+        function revealAnswer() { document.getElementById('answer-text').style.display = 'block'; }
+        
+        function nextQuestion() { 
+            questionIndex++; 
+            loadQuestion(); 
+            clearInterval(timerInterval); 
+            document.getElementById('timer').innerText = '--'; 
+            document.getElementById('timer').className = 'timer-box'; 
+        }
+
+        function startTimer(seconds, onComplete = null) {
+            clearInterval(timerInterval);
+            let timeLeft = seconds;
+            document.getElementById('timer').innerText = timeLeft;
+            document.getElementById('timer').className = 'timer-box';
+            isTimerRunning = true;
+
+            timerInterval = setInterval(() => {
+                timeLeft--;
+                document.getElementById('timer').innerText = timeLeft;
+                if(timeLeft <= (currentRound === 2 ? 3 : 10)) document.getElementById('timer').className = 'timer-box warning';
+                if(timeLeft <= 0) { clearInterval(timerInterval); isTimerRunning = false; if(onComplete) onComplete(); }
+            }, 1000);
+        }
+
+        function selectHouse(color) {
+            if(currentRound === 2 || currentRound === 3) return;
+            activeHouse = color;
+            document.querySelectorAll('.house-card').forEach(c => c.classList.remove('active-turn'));
+            document.getElementById(`card-${color}`).classList.add('active-turn');
+        }
+
+        function clearHouseSelection() { document.querySelectorAll('.house-card').forEach(c => c.classList.remove('active-turn')); }
+
+        function updateScoreboardUI() {
+            const houses = ['red', 'blue', 'green', 'yellow'];
+            houses.forEach(h => {
+                document.getElementById(`display-name-${h}`).innerText = teamNames[h].toUpperCase();
+                document.getElementById(`score-${h}`).innerText = scores[h].toString().padStart(2, '0');
+                let percentage = Math.max(0, Math.min((scores[h] / 150) * 100, 100));
+                document.getElementById(`bar-${h}`).style.width = percentage + '%';
+            });
+        }
+
+        function handleScore(outcome) {
+            if(currentRound === 3) return;
+            
+            if(currentRound === 1) {
+                if (outcome === 'wrong') AudioEngine.playWrong();
+                if(outcome === 'correct') { scores[activeHouse] += 10; triggerCelebrationEffect(); }
+                if(outcome === 'audience') scores[activeHouse] += 5;
+                updateScoreboardUI();
+                setTimeout(() => { nextQuestion(); }, 400);
+            } else if(currentRound === 2) {
+                // Open team dropdown overlay for Round 2 scoring inputs
+                pendingOutcome = outcome;
+                openScoreModal(outcome);
+            }
+        }
+
+        function openScoreModal(outcome) {
+            let selectDropdown = document.getElementById('modal-house-dropdown');
+            selectDropdown.innerHTML = '';
+            
+            // Re-populate menu options using the up-to-date team labels configured via settings
+            for(let key in teamNames) {
+                let opt = document.createElement('option');
+                opt.value = key;
+                opt.innerText = teamNames[key];
+                selectDropdown.appendChild(opt);
+            }
+            
+            let labelText = "Correct (+5)";
+            if(outcome === 'wrong') labelText = "Wrong Answer (-5)";
+            if(outcome === 'audience') labelText = "Audience Rebound (+5)";
+            
+            document.getElementById('modal-title').innerText = `Assign: ${labelText}`;
+            document.getElementById('score-modal').style.display = 'flex';
+        }
+
+        function closeScoreModal() {
+            document.getElementById('score-modal').style.display = 'none';
+            pendingOutcome = null;
+        }
+
+        function confirmModalScore() {
+            let matchedColor = document.getElementById('modal-house-dropdown').value;
+            
+            if(matchedColor && pendingOutcome) {
+                if(pendingOutcome === 'correct') { 
+                    scores[matchedColor] += 5; 
+                    triggerCelebrationEffect(); 
+                }
+                if(pendingOutcome === 'wrong') { 
+                    scores[matchedColor] -= 5; 
+                    AudioEngine.playWrong();
+                }
+                if(pendingOutcome === 'audience') { 
+                    scores[matchedColor] += 5; 
+                    triggerCelebrationEffect();
+                }
+                
+                updateScoreboardUI();
+                closeScoreModal();
+                setTimeout(() => { nextQuestion(); }, 400);
+            }
+        }
+
+        function triggerCelebrationEffect() {
+            AudioEngine.playCorrect();
+            for (let i = 0; i < 80; i++) {
+                let c = document.createElement('div');
+                c.classList.add('confetti');
+                c.style.left = Math.random() * 100 + 'vw';
+                c.style.animationDelay = Math.random() * 1.5 + 's';
+                c.style.animationDuration = (Math.random() * 2.5 + 2) + 's';
+                const colors = ['#ff4a75', '#ffb3c6', '#ff4444', '#ffbb33', '#ffffff'];
+                c.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                let size = Math.random() * 7 + 6;
+                c.style.width = size + 'px'; c.style.height = size + 'px';
+                document.body.appendChild(c);
+                setTimeout(() => c.remove(), 4000);
+            }
+        }
+
+        function initAdminFields() {
+            let rSel = document.getElementById('editor-round-select');
+            let ruleSel = document.getElementById('rule-editor-select');
+            if(rSel.options.length === 0) {
+                [1,2,3].forEach(v => {
+                    rSel.add(new Option(`Round ${v} Repository`, v));
+                    ruleSel.add(new Option(`Round ${v} Screen Rules`, v));
+                });
+            }
+            renderEditorQuestions();
+            loadRuleEditorText();
+            
+            document.getElementById('override-red').value = scores.red;
+            document.getElementById('override-blue').value = scores.blue;
+            document.getElementById('override-green').value = scores.green;
+            document.getElementById('override-yellow').value = scores.yellow;
+
+            document.getElementById('name-edit-red').value = teamNames.red;
+            document.getElementById('name-edit-blue').value = teamNames.blue;
+            document.getElementById('name-edit-green').value = teamNames.green;
+            document.getElementById('name-edit-yellow').value = teamNames.yellow;
+        }
+
+        function renderEditorQuestions() {
+            let rNum = document.getElementById('editor-round-select').value;
+            let container = document.getElementById('editor-questions-list');
+            container.innerHTML = '';
+            
+            dataset['round' + rNum].forEach((item, idx) => {
+                let div = document.createElement('div');
+                div.className = 'q-row-item';
+                div.innerHTML = `
+                    <div style="display:flex; gap:10px;">
+                        <input type="text" value="${item.category || 'GENERAL'}" style="width:150px;" placeholder="Category" onchange="updateQuestionField(${rNum}, ${idx}, 'category', this.value)">
+                        <input type="text" value="${item.q}" placeholder="Question text prompt description" onchange="updateQuestionField(${rNum}, ${idx}, 'q', this.value)">
+                    </div>
+                    <div style="display:flex; gap:10px; align-items:center;">
+                        <input type="text" value="${item.a}" placeholder="Correct target hidden answer" onchange="updateQuestionField(${rNum}, ${idx}, 'a', this.value)">
+                        <button class="control-btn btn-danger" onclick="deleteQuestion(${rNum}, ${idx})">🗑️ Delete</button>
+                    </div>
+                `;
+                container.appendChild(div);
+            });
+        }
+
+        function updateQuestionField(round, idx, field, val) { dataset['round' + round][idx][field] = val; }
+        function deleteQuestion(round, idx) { dataset['round' + round].splice(idx, 1); renderEditorQuestions(); }
+        function addNewQuestionEmpty() { let rNum = document.getElementById('editor-round-select').value; dataset['round' + rNum].push({ category: "SPEAK UP PROMPT", q: "Write prompt question here.", a: "Write expected guidelines here." }); renderEditorQuestions(); }
+
+        function loadRuleEditorText() {
+            let rNum = document.getElementById('rule-editor-select').value;
+            document.getElementById('rule-edit-title').value = roundRules[rNum].title;
+            document.getElementById('rule-edit-body').value = roundRules[rNum].body;
+        }
+
+        function saveRulesFromEditor() {
+            let rNum = document.getElementById('rule-editor-select').value;
+            roundRules[rNum].title = document.getElementById('rule-edit-title').value;
+            roundRules[rNum].body = document.getElementById('rule-edit-body').value;
+            alert("Rules updated successfully!");
+        }
+
+        function handleFileBackground(input) {
+            if (input.files && input.files[0]) {
+                let reader = new FileReader();
+                reader.onload = function (e) {
+                    document.getElementById('theme-bg-url').value = "Local File Active";
+                    document.body.style.backgroundImage = `url('${e.target.result}')`;
+                };
+                reader.readAsDataURL(input.files[0]);
+            }
+        }
+
+        function applyCustomDesign() {
+            let bgUrl = document.getElementById('theme-bg-url').value;
+            let bgColor = document.getElementById('theme-bg-color').value;
+            let accentColor = document.getElementById('theme-accent-color').value;
+            let opacitySlider = document.getElementById('theme-overlay-opacity').value;
+
+            document.getElementById('bg-color-text').innerText = bgColor;
+            document.getElementById('accent-color-text').innerText = accentColor;
+
+            document.getElementById('lbl-opacity').innerText = `Background Dimmer Intensity / Darkness Overlay: ${opacitySlider}%`;
+            document.getElementById('bg-overlay').style.backgroundColor = `rgba(15, 10, 13, ${opacitySlider / 100})`;
+
+            document.documentElement.style.setProperty('--bg-color', bgColor);
+            document.documentElement.style.setProperty('--accent-color', accentColor);
+            document.documentElement.style.setProperty('--accent-glow', accentColor + '4d');
+
+            if (bgUrl && bgUrl !== "Local File Active") {
+                document.body.style.backgroundImage = `url('${bgUrl}')`;
+            } else if (!bgUrl) {
+                document.body.style.backgroundImage = "none";
+            }
+        }
+
+        function saveManualScores() {
+            teamNames.red = document.getElementById('name-edit-red').value || "Red House";
+            teamNames.blue = document.getElementById('name-edit-blue').value || "Blue House";
+            teamNames.green = document.getElementById('name-edit-green').value || "Green House";
+            teamNames.yellow = document.getElementById('name-edit-yellow').value || "Yellow House";
+
+            scores.red = parseInt(document.getElementById('override-red').value) || 0;
+            scores.blue = parseInt(document.getElementById('override-blue').value) || 0;
+            scores.green = parseInt(document.getElementById('override-green').value) || 0;
+            scores.yellow = parseInt(document.getElementById('override-yellow').value) || 0;
+            
+            updateScoreboardUI();
+        }
+
+        updateScoreboardUI();
+        selectRoundConfig(1);
+    </script>
+</body>
+</html>
